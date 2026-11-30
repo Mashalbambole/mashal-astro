@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Flame from "../components/Flame.astro";
+import Icon from "../components/Icon.astro";
+import { DATA } from "../data/mashal";
+
+const title = `Privacy Policy | ${DATA.name}`;
+const description = `Informativa sulla privacy di ${DATA.name} (${DATA.address}, ${DATA.city}): trattamento dei dati per ordini, consegne e richieste di contatto.`;
+const path = DATA.links.privacy || "/privacy-policy/";
+---
+<Base title={title} description={description} path={path}>
+  <header class="mh-gbar">
+    <a class="mh-gbar-brand" href="/" aria-label={`${DATA.name}, torna alla home`}>
+      <Flame />
+      <span translate="no">{DATA.name}</span>
+    </a>
+    <a class="mh-gbar-cta" href="/">Ordina<span class="mh-gbar-more">&nbsp;una bombola</span></a>
+  </header>
+
+  <main class="mh-guide">
+    <nav class="mh-crumbs" aria-label="Percorso">
+      <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Privacy</span>
+    </nav>
+
+    <article class="mh-article">
+      <h1>Informativa sulla privacy</h1>
+      <p>
+        La presente informativa descrive come <strong translate="no">{DATA.name}</strong> tratta i dati personali raccolti tramite questo sito web e durante le richieste di ordine o contatto.
+      </p>
+
+      <h2>Titolare del trattamento</h2>
+      <p>
+        Titolare del trattamento è <strong translate="no">{DATA.name}</strong>, con sede in <strong>{DATA.address}, {DATA.zip} {DATA.city} ({DATA.region})</strong>. Per informazioni o richieste relative ai tuoi dati puoi contattarci telefonicamente al numero <a href={`tel:${DATA.phone}`}>{DATA.phoneUi}</a> oppure tramite WhatsApp.
+      </p>
+
+      <h2>Tipologia di dati e finalità</h2>
+      <ul>
+        <li><strong>Dati di ordine e consegna:</strong> indirizzo di consegna, recapito telefonico o eventuale messaggio inviato per prenotare una bombola o chiedere assistenza vengono utilizzati unicamente per evadere la richiesta e organizzare il trasporto.</li>
+        <li><strong>Comunicazioni dirette:</strong> se ci contatti tramite telefono o WhatsApp, i dati vengono gestiti per rispondere alle tue domande e completare il servizio richiesto.</li>
+        <li><strong>Preferenze e funzionalità tecniche:</strong> eventuali impostazioni locali (come il consenso alle preferenze nel browser) servono al corretto funzionamento delle pagine.</li>
+      </ul>
+
+      <h2>Conservazione e diritti dell'interessato</h2>
+      <p>
+        I dati vengono conservati per il tempo strettamente necessario a gestire il servizio richiesto e adempiere agli eventuali obblighi di legge. In qualsiasi momento puoi chiedere conferma dell'esistenza dei tuoi dati, l'aggiornamento, la rettifica o la cancellazione contattandoci al <a href={`tel:${DATA.phone}`}>{DATA.phoneUi}</a>.
+      </p>
+
+      <section class="mh-order-box" aria-labelledby="mh-privacy-contact-title">
+        <h2 id="mh-privacy-contact-title">Hai bisogno di assistenza?</h2>
+        <p>Siamo disponibili {DATA.hours.label.toLowerCase()} dalle {DATA.hours.ui.replace(" – ", " alle ")} a {DATA.city}.</p>
+        <div class="mh-order-actions">
+          <a class="mh-btn mh-btn-order" href="/">Torna alla home</a>
+          <a class="mh-btn mh-btn-call" href={`tel:${DATA.phone}`}>
+            <Icon name="phone" color="#12263A" size={18} /> {DATA.phoneUi}
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+</Base>

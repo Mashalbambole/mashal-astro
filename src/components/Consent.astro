@@ -1,0 +1,42 @@
+---
+// Cookie popup (first visit only). "Accetta" allows Google Maps; "No, grazie" or × keeps it blocked.
+// The choice is saved in the browser; the footer link "Cookie" opens the popup again.
+import { DATA } from "../data/mashal";
+---
+<div class="mh-consent" id="mh-consent" role="dialog" aria-labelledby="mh-consent-title" aria-describedby="mh-consent-text" hidden>
+  <button type="button" class="mh-consent-x" data-consent="no" aria-label="Chiudi e rifiuta">×</button>
+  <p class="mh-consent-title" id="mh-consent-title">🍪 Una cosa veloce</p>
+  <p class="mh-consent-text" id="mh-consent-text">
+    Il sito funziona senza cookie: il carrello resta salvato solo nel tuo browser.
+    Usiamo Google solo per mostrarti la mappa del negozio, e Google usa i suoi cookie.
+  </p>
+  <div class="mh-consent-btns">
+    <button type="button" class="mh-consent-yes" data-consent="yes">Accetta e mostra la mappa</button>
+    <button type="button" class="mh-consent-no" data-consent="no">No, grazie</button>
+  </div>
+  <p class="mh-consent-small">
+    Puoi cambiare idea quando vuoi{DATA.links.privacy && <> · <a href={DATA.links.privacy}>Privacy</a></>}
+  </p>
+</div>
+
+<script>
+  import { getConsent, setConsent } from "../scripts/consent";
+
+  const box = document.getElementById("mh-consent")!;
+  const show = () => { box.hidden = false; };
+  const hide = () => { box.hidden = true; };
+
+  if (getConsent() === null) show();
+
+  box.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-consent]");
+    if (!btn) return;
+    setConsent(btn.dataset.consent === "yes");
+    hide();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !box.hidden) { setConsent(false); hide(); }
+  });
+  // Footer link "Cookie" opens the popup again
+  document.querySelectorAll("[data-open-consent]").forEach((el) => el.addEventListener("click", show));
+</script>

@@ -1,0 +1,122 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import Figure from "../../components/Figure.astro";
+
+const path = "/quando-bombola-gas-diventa-pericolosa/";
+const updated = "2026-11-29";
+
+const toc = [
+  { id: "segnali-di-pericolo", label: "Segnali di pericolo" },
+  { id: "dove-tenerla", label: "Dove tenere la bombola e dove no" },
+  { id: "odore-di-gas", label: "Cosa fare se senti odore di gas" },
+  { id: "tubo", label: "Controlla tubo e regolatore" },
+  { id: "domande-frequenti", label: "Domande frequenti" },
+];
+
+// q + a = plain text for Google; html = what the visitor sees (with links)
+const faqs = [
+  {
+    q: "Una bombola arrugginita è pericolosa?",
+    a: "Una leggera patina in superficie è normale, ma ruggine profonda, bolle o crepe nel metallo no. In quel caso non usarla e chiedi di sostituirla.",
+    html: "Una leggera patina in superficie è normale, ma ruggine profonda, bolle o crepe nel metallo no. In quel caso non usarla e <a href=\"/\">chiedici una bombola nuova</a>.",
+  },
+  {
+    q: "Posso tenere una bombola di riserva in casa?",
+    a: "No. In casa, nel garage o nel ripostiglio non vanno tenute bombole non collegate, né piene né vuote.",
+    html: "No. In casa, nel garage o nel ripostiglio non vanno tenute bombole non collegate, né piene né vuote. Meglio <a href=\"/\">ordinare quando serve</a>: a Sassari consegniamo di solito in giornata.",
+  },
+  {
+    q: "Ogni quanto va cambiato il tubo del gas?",
+    a: "Il tubo di gomma ha la data di scadenza stampata sopra, di solito cinque anni dalla produzione. Cambialo prima se è crepato, rigido o schiacciato.",
+    html: "Il tubo di gomma ha la data di scadenza stampata sopra, di solito cinque anni dalla produzione. Cambialo prima se è crepato, rigido o schiacciato. Vedi come <a href=\"#tubo\">controllare tubo e regolatore</a>.",
+  },
+  {
+    q: "Chi collega la bombola nuova?",
+    a: "Con Mashal Bombole Gas il collegamento lo facciamo noi alla consegna, controllando guarnizione e tenuta.",
+    html: "Con noi il collegamento lo facciamo alla consegna, controllando guarnizione e tenuta. <a href=\"/\">Ordina la tua bombola</a> e paghi alla consegna.",
+  },
+];
+---
+<Guide
+  title="Quando una bombola del gas diventa pericolosa · Mashal Bombole Gas"
+  h1="Quando una bombola del gas diventa pericolosa"
+  description="I segnali di pericolo di una bombola GPL, dove tenerla e dove no, cosa fare subito se senti odore di gas e come controllare tubo e regolatore."
+  path={path}
+  updated={updated}
+  toc={toc}
+  faqs={faqs.map(({ q, a }) => ({ q, a }))}
+>
+  <Fragment slot="intro">
+    <p class="mh-lead-q">Come fai a capire se la tua bombola è ancora sicura?</p>
+    <p>Una bombola in buono stato, tenuta nel posto giusto e collegata bene è un sistema sicuro che milioni di famiglie usano ogni giorno. I problemi arrivano quasi sempre da piccoli segnali ignorati. Vediamo quali sono, dove tenerla e cosa fare, passo per passo, <a href="#odore-di-gas">se senti odore di gas</a>.</p>
+  </Fragment>
+
+  <h2 id="segnali-di-pericolo">Segnali di pericolo</h2>
+  <p>Se noti uno di questi segnali, chiudi la valvola e non usare la bombola finché non è stata controllata o sostituita.</p>
+  <Figure src="/guide/segnali-pericolo-bombola-gas.webp"
+    alt="4 segnali di pericolo della bombola gas da non ignorare: odore di gas, sibilo, brina sulla valvola, ruggine o ammaccature" />
+  <ul>
+    <li><strong>Odore di gas</strong>, simile a uova marce o aglio, vicino alla bombola o ai fornelli spenti. Il GPL non ha odore: quello che senti è aggiunto apposta per avvisarti.</li>
+    <li><strong>Un sibilo</strong>, cioè un soffio continuo vicino alla valvola o al regolatore.</li>
+    <li><strong>Brina o ghiaccio</strong> sulla valvola o sul tubo: il gas che esce raffredda il metallo.</li>
+    <li><strong>Danni</strong>: ammaccature profonde, crepe o ruggine che fa bolle sul metallo, valvola rovinata o senza cappuccio.</li>
+  </ul>
+  <p>Una fiamma gialla o bassa, invece, di solito vuol dire solo che il gas sta finendo: trovi tutti gli indizi nella guida su <a href="/come-capire-se-bombola-gas-sta-finendo/">come capire se la bombola è quasi vuota</a>.</p>
+
+  <h2 id="dove-tenerla">Dove tenere la bombola e dove no</h2>
+  <p>Il GPL è più pesante dell'aria: se esce, scende e si accumula in basso. Per questo il posto conta quanto la bombola stessa.</p>
+  <Figure src="/guide/dove-tenere-bombola-sicura.webp"
+    alt="Dove tenere la bombola: in piedi, in una stanza aerata, lontano dal calore e dal sole. Dove no: cantina, camera da letto, bagno, garage, sdraiata o capovolta" />
+  <h3>Sì</h3>
+  <ul>
+    <li><strong>In piedi</strong>, con la valvola in alto.</li>
+    <li>In una stanza <strong>ben aerata</strong>, come la cucina.</li>
+    <li><strong>Lontano da fonti di calore</strong>: forni, termosifoni, fiamme libere.</li>
+    <li><strong>Al riparo dal sole diretto</strong>: non deve mai scaldarsi oltre i 50 °C.</li>
+  </ul>
+  <h3>No</h3>
+  <ul>
+    <li><strong>Cantine, seminterrati</strong> o qualsiasi locale sotto il livello del terreno.</li>
+    <li><strong>Camera da letto o bagno</strong>: sono stanze chiuse dove una perdita non si nota.</li>
+    <li><strong>Garage</strong> e ripostigli, nemmeno vuote o di scorta.</li>
+    <li><strong>Sdraiata o capovolta</strong>: il gas liquido arriverebbe alla valvola.</li>
+  </ul>
+
+  <h2 id="odore-di-gas">Cosa fare se senti odore di gas</h2>
+  <div class="mh-alert" role="note">
+    <p><strong>Agisci con calma ma subito.</strong></p>
+    <ol>
+      <li><strong>Chiudi la valvola</strong> della bombola, se puoi farlo senza rischi.</li>
+      <li><strong>Non accendere né spegnere</strong> luci, elettrodomestici o interruttori, e non suonare campanelli.</li>
+      <li><strong>Spegni ogni fiamma</strong> e non fumare.</li>
+      <li><strong>Apri porte e finestre</strong> per far uscire il gas.</li>
+      <li><strong>Esci di casa</strong> e fai uscire tutti.</li>
+      <li><strong>Chiama da fuori</strong> il 115 (Vigili del Fuoco) o il 112, non con il telefono dentro la stanza.</li>
+    </ol>
+  </div>
+  <p>Se la valvola non si chiude o la bombola ha preso fuoco, non provare a spostarla: allontanati e chiama subito il 115.</p>
+
+  <h2 id="tubo">Controlla tubo e regolatore</h2>
+  <p>Tubo, fascette e regolatore invecchiano anche se sembrano a posto. Basta un controllo veloce a ogni cambio di bombola.</p>
+  <Figure src="/guide/controllo-tubo-regolatore.webp"
+    alt="Controlla tubo e regolatore: data di scadenza sul tubo, fascette di sicurezza, tubo UNI 7140 massimo 1,5 metri, guarnizione nuova a ogni cambio, regolatore senza sibili" />
+  <ol>
+    <li><strong>Data di scadenza sul tubo</strong>: sui tubi di gomma a norma c'è la scritta "da sostituire entro" con l'anno, di solito <strong>cinque anni</strong> dalla produzione. Cambialo subito se è crepato, indurito o schiacciato.</li>
+    <li><strong>Fascette di sicurezza</strong> strette alle due estremità del tubo.</li>
+    <li><strong>Tubo UNI 7140</strong>, lungo al massimo 1,5 metri, che non passi dietro il forno o vicino a parti calde.</li>
+    <li><strong>Guarnizione nuova a ogni cambio</strong> di bombola: è l'anello che chiude il collegamento al regolatore.</li>
+    <li><strong>Regolatore senza sibili</strong>: se fischia, perde o è danneggiato, va sostituito.</li>
+  </ol>
+  <p>Quando cambi bombola è il momento ideale per questo controllo. Se ti chiedi ogni quanto succederà, la <a href="/quanto-dura-bombola-gpl/#tabella">tabella con la durata delle bombole GPL</a> ti dà un'idea per ogni formato.</p>
+
+  <Fragment slot="faq">
+    <div class="mh-faq-list">
+      {faqs.map((f) => (
+        <details class="mh-faq">
+          <summary>{f.q}</summary>
+          <div class="mh-ans"><p set:html={f.html} /></div>
+        </details>
+      ))}
+    </div>
+  </Fragment>
+</Guide>

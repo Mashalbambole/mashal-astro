@@ -1,0 +1,216 @@
+---
+// Mashal homepage
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Flame from "../components/Flame.astro";
+import Embers from "../components/Embers.astro";
+import { DATA, type Tab } from "../data/mashal";
+
+const site = DATA.siteUrl;
+const abs = (path: string) => (site ? site + path : path);
+const title = `Bombole gas a domicilio a ${DATA.city} · ${DATA.name}`;
+const description = `Consegna a domicilio di bombole GPL e propano a ${DATA.city}, per privati e attività commerciali. ${DATA.hours.label} ${DATA.hours.ui}, pagamento alla consegna.`;
+const fullAddress = `${DATA.address}, ${DATA.zip} ${DATA.city}`;
+const TABS = Object.keys(DATA.products) as Tab[];
+const MAX = 20; // max cylinders of one size per order (same value in scripts/order.ts)
+
+const sameAs = [DATA.facebook, DATA.instagram].filter(Boolean);
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      ...(site ? { "@id": `${site}/#business`, url: site + "/", image: abs(DATA.background), logo: abs(DATA.logo) } : {}),
+      name: DATA.name,
+      description: `Consegna a domicilio di bombole GPL e propano a ${DATA.city}, per privati e attività commerciali.`,
+      telephone: [DATA.phone, DATA.mobile],
+      paymentAccepted: "Pagamento alla consegna",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: DATA.address,
+        addressLocality: DATA.city,
+        postalCode: DATA.zip,
+        addressRegion: DATA.region,
+        addressCountry: "IT",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: DATA.geo.lat, longitude: DATA.geo.lng },
+      hasMap: DATA.maps,
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: DATA.hours.open,
+        closes: DATA.hours.close,
+      },
+      areaServed: { "@type": "City", name: DATA.city },
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: DATA.faqs.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
+---
+<Base title={title} description={description} path="/" schema={schema}>
+  <section class="mh-hero" style={`background-image:url('${DATA.background}')`}>
+    <Embers />
+
+    <!-- Top panel: name, intro, hours, cart -->
+    <div class="mh-panel mh-panel-top">
+      <div class="mh-head">
+        <div class="mh-intro">
+          <div class="mh-brand">
+            <Flame />
+            <h1 class="mh-title" translate="no">{DATA.name}</h1>
+          </div>
+          <p class="mh-sub">
+            Consegniamo <strong>bombole GPL e propano a domicilio a {DATA.city}</strong> per privati e attività
+            commerciali. Scegli la tua bombola, inserisci i tuoi dati e al resto pensiamo noi! 😊
+          </p>
+        </div>
+        <div class="mh-side">
+          <div class="mh-hours" id="mh-hours" data-open={DATA.hours.open} data-close={DATA.hours.close}>
+            <span class="mh-hours-ic"><Icon name="clock" color="#12263A" size={24} /></span>
+            <span>
+              <small><span class="mh-status" id="mh-status" aria-live="polite" hidden></span><span class="mh-hours-label">{DATA.hours.label}</span></small>
+              <strong>{DATA.hours.ui}</strong>
+            </span>
+          </div>
+          <button type="button" class="mh-cart-btn" id="mh-cart-btn" aria-haspopup="dialog">
+            <Icon name="cart" color="#12263A" size={20} />
+            Carrello <span class="mh-count" id="mh-count" aria-label="0 bombole">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs + cylinder cards -->
+    <h2 class="mh-sr">Scegli la tua bombola</h2>
+    <div class="mh-tabs" role="tablist" aria-label="Tipo di utilizzo">
+      {TABS.map((t, i) => (
+        <button type="button" role="tab" class={`mh-tab${i === 0 ? " is-on" : ""}`} id={`mh-tab-${t}`}
+          aria-controls={`mh-list-${t}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
+          data-tab={t}>{DATA.tabs[t]}</button>
+      ))}
+    </div>
+
+    <div class="mh-panel mh-panel-bottom">
+      {TABS.map((t, ti) => (
+        <div class={`mh-grid mh-grid-${DATA.products[t].length}`} id={`mh-list-${t}`}
+          role="tabpanel" aria-labelledby={`mh-tab-${t}`} hidden={ti !== 0}>
+          {DATA.products[t].map((p, i) => (
+            <article class="mh-card" data-id={p.id}>
+              <div class="mh-card-img">
+                <img class="mh-cyl" src={DATA.cylinderImg} alt={`Bombola gas da ${p.kg} kg`}
+                  width={Math.round(p.h * 0.475)} height={p.h} style={`--h:${p.h}`}
+                  decoding="async" fetchpriority={ti === 0 && i === 0 ? "high" : "auto"} />
+              </div>
+              <h3 class="mh-card-kg">{p.kg} kg</h3>
+              <button type="button" class="mh-add" data-add={p.id}
+                aria-label={`Aggiungi bombola da ${p.kg} kg al carrello`}>Aggiungi</button>
+              <div class="mh-step" hidden>
+                <button type="button" class="mh-minus" aria-label={`Togli una bombola da ${p.kg} kg`} data-minus={p.id}>−</button>
+                <span class="mh-qty" aria-live="polite"><b>0</b><span class="mh-qty-t"> nel carrello</span></span>
+                <button type="button" class="mh-plus" aria-label={`Aggiungi una bombola da ${p.kg} kg`} data-add={p.id}>+</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ))}
+      <ul class="mh-checks">
+        {DATA.checks.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+
+    <!-- Zone + guides menu -->
+    <div class="mh-row">
+      <div class="mh-pill mh-zone">
+        <Icon name="truck" color="#0F766E" />
+        <span><span class="mh-muted">Zona di consegna</span> <strong>Tutta {DATA.city}</strong></span>
+      </div>
+      <div class="mh-guides" data-menu="guides">
+        <div class="mh-guides-menu" id="mh-guides-menu" hidden>
+          {DATA.guides.map((g) => <a href={g.href} title={g.title}>{g.label}</a>)}
+        </div>
+        <button type="button" class="mh-pill mh-pill-btn" aria-expanded="false" aria-controls="mh-guides-menu" data-toggle>
+          <Icon name="book" color="#0F766E" />
+          Guide utili
+          <span class="mh-chev"><Icon name="up" color="#12263A" size={18} /></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + map -->
+  <section class="mh-info" id="domande">
+    <div class="mh-info-faq">
+      <h2>Domande frequenti</h2>
+      <p class="mh-lead">Hai un dubbio prima di ordinare? Ecco le risposte più chieste.</p>
+      <div class="mh-faq-list">
+        {DATA.faqs.map(({ q, a }) => (
+          <details class="mh-faq">
+            <summary>{q}</summary>
+            <div class="mh-ans"><p>{a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="mh-info-map">
+      <h2>Dove siamo</h2>
+      <ul class="mh-contacts">
+        <li><a href={`tel:${DATA.phone}`}><span class="mh-contacts-ic"><Icon name="phone" color="#0F766E" size={20} /></span>{DATA.phoneUi}</a></li>
+        <li><span class="mh-contacts-ic"><Icon name="clock" color="#0F766E" size={20} /></span>Tutti i giorni, {DATA.hours.ui}</li>
+        <li><a href={DATA.maps} target="_blank" rel="noopener noreferrer"><span class="mh-contacts-ic"><Icon name="pin" color="#0F766E" size={20} /></span>{fullAddress}</a></li>
+      </ul>
+      <div class="mh-map" id="mh-map" data-src={DATA.mapEmbed} data-title={`Mappa ${DATA.name} a ${DATA.city}`}>
+        <button type="button" class="mh-map-ph" id="mh-map-btn">
+          <span class="mh-map-pin"><Icon name="pin" color="#fff" size={28} /></span>
+          <strong>Mostra la mappa</strong>
+          <small>La mappa è fornita da Google: aprendola accetti i suoi cookie.</small>
+        </button>
+      </div>
+      <a class="mh-btn mh-btn-dir" href={DATA.maps} target="_blank" rel="noopener noreferrer">
+        <Icon name="pin" color="#12263A" size={20} /> Indicazioni stradali
+      </a>
+    </div>
+  </section>
+
+  <!-- Cart drawer -->
+  <div class="mh-overlay" id="mh-overlay" hidden></div>
+  <aside class="mh-drawer" id="mh-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-drawer-title" hidden>
+    <div class="mh-drawer-head">
+      <h2 id="mh-drawer-title">Il tuo ordine</h2>
+      <button type="button" class="mh-close" id="mh-close" aria-label="Chiudi il carrello">×</button>
+    </div>
+
+    <p class="mh-empty" id="mh-empty">Il carrello è vuoto. Scegli una bombola per iniziare.</p>
+    <ul class="mh-items" id="mh-items" hidden></ul>
+
+    <form class="mh-form" id="mh-form" novalidate hidden data-max={MAX}>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required /></label>
+      <label>Telefono<input type="tel" name="tel" autocomplete="tel" inputmode="tel" required /></label>
+      <label>Indirizzo a {DATA.city}<input type="text" name="indirizzo" autocomplete="street-address" required /></label>
+      <label>Note (piano, citofono)<input type="text" name="note" /></label>
+      <input class="mh-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <p class="mh-error" id="mh-error" role="alert" hidden>Inserisci nome, telefono e indirizzo.</p>
+      <button type="submit" class="mh-send">Invia ordine su WhatsApp</button>
+      <p class="mh-small">Pagamento alla consegna.</p>
+    </form>
+
+    <div class="mh-done" id="mh-done" role="status" hidden>
+      <strong>Quasi fatto!</strong>
+      <p>Si è aperto WhatsApp con il tuo ordine. Premi <b>Invia</b> e ti rispondiamo a breve.</p>
+      <p>WhatsApp non si è aperto? <a href={`tel:${DATA.phone}`}>Chiamaci al {DATA.phoneUi}</a></p>
+    </div>
+  </aside>
+
+  <script>
+    import "../scripts/order.ts";
+    import "../scripts/hours.ts";
+  </script>
+</Base>

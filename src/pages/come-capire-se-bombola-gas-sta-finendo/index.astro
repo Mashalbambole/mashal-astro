@@ -1,0 +1,117 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import Figure from "../../components/Figure.astro";
+
+const path = "/come-capire-se-bombola-gas-sta-finendo/";
+const updated = "2026-11-29";
+
+const toc = [
+  { id: "segnali", label: "Segnali che il gas sta per finire" },
+  { id: "controllare", label: "4 modi per controllare il gas rimasto" },
+  { id: "quando-e-finita", label: "Cosa fare quando è finita" },
+  { id: "domande-frequenti", label: "Domande frequenti" },
+];
+
+// q + a = plain text for Google; html = what the visitor sees (with links)
+const faqs = [
+  {
+    q: "La fiamma gialla vuol dire che la bombola è finita?",
+    a: "Spesso sì: quando il gas sta per esaurirsi la fiamma diventa più bassa, gialla o arancione. Se però la bombola è appena stata cambiata, la causa può essere un bruciatore sporco.",
+    html: "Spesso sì: quando il gas sta per esaurirsi la fiamma diventa più bassa, gialla o arancione, come nel <a href=\"#segnali\">confronto tra le due fiamme</a>. Se però la bombola è appena stata cambiata, la causa può essere un bruciatore sporco.",
+  },
+  {
+    q: "Posso agitare la bombola per sentire quanto gas c'è?",
+    a: "Meglio di no. Sollevarla appena da terra basta per capire se è leggera; per un dato preciso conviene pesarla o usare il trucco dell'acqua calda.",
+    html: "Meglio di no. Sollevarla appena da terra basta per capire se è leggera; per un dato preciso conviene <a href=\"#pesare\">pesarla</a> o usare il <a href=\"#acqua-calda\">trucco dell'acqua calda</a>.",
+  },
+  {
+    q: "Quanto tempo prima conviene ordinare la bombola nuova?",
+    a: "Appena noti i primi segnali. A Sassari Mashal Bombole Gas consegna di solito in giornata, tutti i giorni dalle 9 alle 21.",
+    html: "Appena noti i primi segnali. A Sassari <a href=\"/\">consegniamo la bombola piena a domicilio</a> di solito in giornata, tutti i giorni dalle 9 alle 21.",
+  },
+  {
+    q: "Ritirate la bombola vuota?",
+    a: "Sì, quando portiamo la bombola piena ritiriamo sempre la vuota.",
+    html: "Sì, quando portiamo la piena ritiriamo sempre la vuota. Puoi <a href=\"/\">ordinare dal sito</a> e pagare alla consegna.",
+  },
+];
+---
+<Guide
+  title="Come capire se la bombola del gas sta finendo · Mashal Bombole Gas"
+  h1="Come capire se la bombola del gas sta finendo"
+  description="I segnali che il gas in bombola sta per finire, 4 modi per controllare quanto ne resta e cosa fare quando è vuota. Guida pratica da Sassari."
+  path={path}
+  updated={updated}
+  toc={toc}
+  faqs={faqs.map(({ q, a }) => ({ q, a }))}
+>
+  <Fragment slot="intro">
+    <p class="mh-lead-q">Stai cucinando e la fiamma si abbassa all'improvviso?</p>
+    <p>Capita a tutti, e quasi sempre nel momento peggiore. La buona notizia è che la bombola avvisa prima di restare a secco: basta sapere cosa guardare. Qui trovi i segnali più chiari, quattro controlli semplici da fare a casa e cosa fare quando il gas è davvero finito. Se ti chiedi anche ogni quanto andrà cambiata, dai un'occhiata alla <a href="/quanto-dura-bombola-gpl/#tabella">tabella con la durata di ogni formato</a>.</p>
+  </Fragment>
+
+  <h2 id="segnali">Segnali che il gas sta per finire</h2>
+  <p>Questi sono gli indizi più comuni. Se ne noti due o più insieme, è il momento di prepararsi al cambio.</p>
+  <ul>
+    <li><strong>Fiamma più bassa</strong> anche con la manopola al massimo.</li>
+    <li><strong>Fiamma gialla o arancione</strong> invece che blu, a volte con piccoli scoppiettii.</li>
+    <li><strong>Fornelli che si spengono</strong> da soli, soprattutto quando ne accendi più di uno.</li>
+    <li><strong>Tempi di cottura più lunghi</strong>: l'acqua della pasta ci mette molto più del solito a bollire.</li>
+    <li><strong>Stufa a gas che scalda meno</strong> o che si spegne a bassa potenza.</li>
+  </ul>
+  <Figure src="/guide/segnali-bombola-quasi-vuota.webp"
+    alt="Confronto tra fiamma normale blu, alta e stabile e fiamma di una bombola quasi vuota, bassa, gialla e instabile" />
+  <div class="mh-note">
+    <p>Un odore di gas più forte del solito <strong>non</strong> è un segnale normale di fine bombola. Chiudi la valvola e leggi subito <a href="/quando-bombola-gas-diventa-pericolosa/#odore-di-gas">cosa fare se senti odore di gas</a>.</p>
+  </div>
+
+  <h2 id="controllare">4 modi per controllare il gas rimasto</h2>
+  <p>Non serve aspettare che la fiamma si spenga. Con uno di questi controlli sai in pochi minuti quanto ti resta.</p>
+  <Figure src="/guide/come-controllare-gas-bombola.webp"
+    alt="4 modi per controllare il gas rimasto nella bombola: pesarla, acqua calda, sollevarla, indicatore di livello" />
+
+  <h3 id="pesare">1. Pesala</h3>
+  <p>È il metodo più preciso. Sul collare di ogni bombola è stampata la <strong>tara</strong>, cioè il peso della bombola vuota (ad esempio "TARA 14,5").</p>
+  <ol>
+    <li>Chiudi la valvola e scollega la bombola, se sai farlo in sicurezza.</li>
+    <li>Pesala con una bilancia pesapersone o da valigia.</li>
+    <li>Togli la tara dal peso che leggi: il risultato è il gas che ti resta.</li>
+  </ol>
+  <p>Esempio: una bombola da 15 kg con tara 14,5 kg pesa 17,5 kg. Ti restano circa 3 kg di gas, cioè un quinto della carica.</p>
+
+  <h3 id="acqua-calda">2. Il trucco dell'acqua calda</h3>
+  <p>Dentro la bombola il GPL è in parte liquido, e il liquido è più freddo del gas sopra di lui.</p>
+  <ol>
+    <li>Versa lentamente acqua calda del rubinetto (non bollente) lungo un lato della bombola.</li>
+    <li>Passa la mano sulla stessa zona: dove senti il metallo <strong>freddo</strong>, lì c'è ancora gas liquido.</li>
+  </ol>
+  <p>Se la parte fredda è solo in fondo, la bombola è quasi vuota. Con l'aria umida a volte si vede anche una leggera riga di condensa proprio all'altezza del liquido.</p>
+
+  <h3 id="sollevarla">3. Sollevala</h3>
+  <p>Con la valvola chiusa, inclinala o sollevala appena da terra di qualche centimetro, senza capovolgerla. Se la conosci, capisci subito la differenza: una bombola piena è pesante e stabile, una quasi vuota sembra leggera. È un controllo veloce ma approssimativo, utile per decidere se pesarla.</p>
+
+  <h3 id="indicatore">4. Leggi l'indicatore</h3>
+  <p>Alcuni regolatori e alcune bombole hanno un piccolo <strong>indicatore di livello</strong> con una lancetta o una scala colorata: verde piena, giallo a metà, rosso quasi vuota. Se il tuo ce l'ha, controllalo con i fornelli spenti e la valvola aperta. Non tutte le bombole lo hanno, e l'indicazione resta approssimativa.</p>
+
+  <h2 id="quando-e-finita">Cosa fare quando è finita</h2>
+  <Figure src="/guide/cosa-fare-bombola-finisce.webp"
+    alt="Cosa fare quando la bombola sta finendo: se senti odore di gas chiudi la valvola, apri le finestre ed esci; se sta solo finendo controlla il gas e ordina prima che finisca" />
+  <ul>
+    <li><strong>Chiudi la valvola</strong> della bombola anche se è vuota: dentro resta sempre un po' di gas.</li>
+    <li>Non scaldarla, non capovolgerla e non lasciarla al sole per "tirare fuori" l'ultimo gas.</li>
+    <li>Tienila in piedi in un posto aerato fino al cambio, mai in cantina o in un seminterrato.</li>
+    <li>Controlla la data stampata sul tubo di gomma: se è scaduto, è il momento giusto per cambiarlo. Trovi i dettagli nella guida sui <a href="/quando-bombola-gas-diventa-pericolosa/#tubo">rischi di una bombola del gas</a>.</li>
+  </ul>
+  <p>A Sassari puoi <a href="/">ordinare la bombola nuova online</a> in pochi secondi: la portiamo noi, ritiriamo la vuota e facciamo il collegamento in sicurezza.</p>
+
+  <Fragment slot="faq">
+    <div class="mh-faq-list">
+      {faqs.map((f) => (
+        <details class="mh-faq">
+          <summary>{f.q}</summary>
+          <div class="mh-ans"><p set:html={f.html} /></div>
+        </details>
+      ))}
+    </div>
+  </Fragment>
+</Guide>

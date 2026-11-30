@@ -1,0 +1,31 @@
+---
+// 3D teal flame with gold drop (logo)
+import { SHAPE, DROP } from "./shapes";
+---
+<span class="mh-flame" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="mhTeal" cx="35%" cy="40%" r="75%">
+        <stop offset="0" stop-color="#3CC2B0" /><stop offset=".5" stop-color="#0F766E" /><stop offset="1" stop-color="#07433D" />
+      </radialGradient>
+      <radialGradient id="mhGold" cx="40%" cy="45%" r="70%">
+        <stop offset="0" stop-color="#FFE68A" /><stop offset=".55" stop-color="#F5B700" /><stop offset="1" stop-color="#B98200" />
+      </radialGradient>
+      <symbol id="mhBack" viewBox="0 0 302 470"><path d={SHAPE} fill="#06403A" /></symbol>
+      <symbol id="mhFront" viewBox="0 0 302 470">
+        <path d={SHAPE} fill="url(#mhTeal)" />
+        <path d="M60 250C40 300 45 360 80 400" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="14" stroke-linecap="round" />
+        <path class="mh-drop" d={DROP} fill="url(#mhGold)" />
+        <ellipse cx="128" cy="360" rx="12" ry="22" fill="#fff" fill-opacity=".55" />
+      </symbol>
+    </defs>
+  </svg>
+  <span class="mh-flame-float">
+    <span class="mh-flame-spin">
+      {[-8, -6, -4, -2].map((z) => (
+        <svg viewBox="0 0 302 470" style={`transform:translateZ(${z}px)`}><use href="#mhBack" /></svg>
+      ))}
+      <svg viewBox="0 0 302 470" style="transform:translateZ(0)"><use href="#mhFront" /></svg>
+    </span>
+  </span>
+</span>

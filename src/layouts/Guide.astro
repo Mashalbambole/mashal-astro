@@ -1,0 +1,93 @@
+---
+// Guide article page: Mashal header, breadcrumb, update date, "In questa pagina", FAQ, order box, schema
+import Base from "./Base.astro";
+import Flame from "../components/Flame.astro";
+import Icon from "../components/Icon.astro";
+import { DATA } from "../data/mashal";
+
+interface Props {
+  title: string;        // <title> for Google
+  h1: string;           // title on the page (no colons)
+  description: string;
+  path: string;         // e.g. "/quanto-dura-bombola-gpl/"
+  updated: string;      // ISO date, e.g. "2026-11-29"
+  toc: { id: string; label: string }[];
+  faqs: { q: string; a: string }[]; // plain text, used for the FAQ schema
+}
+const { title, h1, description, path, updated, toc, faqs } = Astro.props;
+const site = DATA.siteUrl;
+const updatedUi = new Date(updated).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: h1,
+      description,
+      inLanguage: "it-IT",
+      dateModified: updated,
+      author: { "@type": "Organization", name: DATA.name },
+      publisher: { "@type": "Organization", name: DATA.name, ...(site ? { logo: { "@type": "ImageObject", url: site + DATA.logo } } : {}) },
+      ...(site ? { mainEntityOfPage: site + path } : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", ...(site ? { item: site + "/" } : {}) },
+        { "@type": "ListItem", position: 2, name: h1, ...(site ? { item: site + path } : {}) },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+  ],
+};
+---
+<Base title={title} description={description} path={path} schema={schema} ogType="article">
+  <header class="mh-gbar">
+    <a class="mh-gbar-brand" href="/" aria-label={`${DATA.name}, torna alla home`}>
+      <Flame />
+      <span translate="no">{DATA.name}</span>
+    </a>
+    <a class="mh-gbar-cta" href="/">Ordina<span class="mh-gbar-more">&nbsp;una bombola</span></a>
+  </header>
+
+  <main class="mh-guide">
+    <nav class="mh-crumbs" aria-label="Percorso">
+      <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">{h1}</span>
+    </nav>
+
+    <article class="mh-article">
+      <h1>{h1}</h1>
+      <p class="mh-updated">Aggiornato il <time datetime={updated}>{updatedUi}</time></p>
+
+      <slot name="intro" />
+
+      <nav class="mh-toc" aria-labelledby="mh-toc-title">
+        <p id="mh-toc-title">In questa pagina</p>
+        <ol>
+          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </nav>
+
+      <slot />
+
+      <section class="mh-order-box" aria-labelledby="mh-order-title">
+        <h2 id="mh-order-title">Ti serve una bombola piena?</h2>
+        <p>Consegniamo a domicilio in tutta {DATA.city}, {DATA.hours.label.toLowerCase()} dalle {DATA.hours.ui.replace(" – ", " alle ")}. Ritiriamo la vuota e paghi alla consegna.</p>
+        <div class="mh-order-actions">
+          <a class="mh-btn mh-btn-order" href="/">Ordina online</a>
+          <a class="mh-btn mh-btn-call" href={`tel:${DATA.phone}`}><Icon name="phone" color="#12263A" size={18} /> {DATA.phoneUi}</a>
+        </div>
+      </section>
+
+      <section class="mh-guide-faq" id="domande-frequenti" aria-labelledby="mh-gfaq-title">
+        <h2 id="mh-gfaq-title">Domande frequenti</h2>
+        <slot name="faq" />
+      </section>
+
+    </article>
+  </main>
+</Base>

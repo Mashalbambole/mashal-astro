@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import Flame from "../components/Flame.astro";
+import Icon from "../components/Icon.astro";
+import { DATA } from "../data/mashal";
+
+const title = `Chi siamo | ${DATA.name}`;
+const description = `Scopri ${DATA.name}: consegna a domicilio di bombole gas GPL e propano a ${DATA.city} (${DATA.address}), ${DATA.hours.label.toLowerCase()} ${DATA.hours.ui}.`;
+const path = DATA.links.chiSiamo || "/chi-siamo/";
+---
+<Base title={title} description={description} path={path}>
+  <header class="mh-gbar">
+    <a class="mh-gbar-brand" href="/" aria-label={`${DATA.name}, torna alla home`}>
+      <Flame />
+      <span translate="no">{DATA.name}</span>
+    </a>
+    <a class="mh-gbar-cta" href="/">Ordina<span class="mh-gbar-more">&nbsp;una bombola</span></a>
+  </header>
+
+  <main class="mh-guide">
+    <nav class="mh-crumbs" aria-label="Percorso">
+      <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Chi siamo</span>
+    </nav>
+
+    <article class="mh-article">
+      <h1>Chi siamo</h1>
+      <p>
+        <strong translate="no">{DATA.name}</strong> offre un servizio rapido e diretto di fornitura e consegna a domicilio di bombole gas a <strong>{DATA.city}</strong>, con sede in <strong>{DATA.address}, {DATA.zip} {DATA.city} ({DATA.region})</strong>.
+      </p>
+
+      <h2>Cosa offriamo</h2>
+      <ul>
+        <li><strong>Bombole per la casa e per attività:</strong> formati da {DATA.products.casa.map((p) => `${p.kg} kg`).join(", ")} per uso domestico e {DATA.products.att.map((p) => `${p.kg} kg`).join(" e ")} per bar, ristoranti e pizzerie.</li>
+        <li><strong>{DATA.hours.label}:</strong> servizio attivo dalle <strong>{DATA.hours.ui}</strong>.</li>
+        <li><strong>Ritiro del vuoto e pagamento comodo:</strong> ritiriamo la bombola vuota quando consegniamo quella piena e accogliamo il pagamento alla consegna.</li>
+      </ul>
+
+      <section class="mh-order-box" aria-labelledby="mh-about-contact-title">
+        <h2 id="mh-about-contact-title">Contatti e sede</h2>
+        <p>
+          Indirizzo: <strong>{DATA.address}, {DATA.zip} {DATA.city}</strong> · Orari: <strong>{DATA.hours.ui}</strong>.
+        </p>
+        <div class="mh-order-actions">
+          <a class="mh-btn mh-btn-order" href="/">Ordina online</a>
+          <a class="mh-btn mh-btn-call" href={`tel:${DATA.phone}`}>
+            <Icon name="phone" color="#12263A" size={18} /> {DATA.phoneUi}
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+</Base>

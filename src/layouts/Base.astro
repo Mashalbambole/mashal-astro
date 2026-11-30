@@ -1,0 +1,49 @@
+---
+// Page frame shared by every page: head (SEO), footer, contact button
+import "../styles/mashal.css";
+import Footer from "../components/Footer.astro";
+import Contact from "../components/Contact.astro";
+import { DATA } from "../data/mashal";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // e.g. "/" or "/quanto-dura-bombola-gpl/"
+  schema?: object;
+  ogType?: "website" | "article";
+}
+const { title, description, path, schema, ogType = "website" } = Astro.props;
+const site = DATA.siteUrl;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {site && <link rel="canonical" href={site + path} />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content={DATA.name} />
+  {site && <meta property="og:url" content={site + path} />}
+  {site && <meta property="og:image" content={site + DATA.background} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href={DATA.logo} type="image/webp" />
+  <link rel="preload" href="/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+  <div class="mh" id="mashal-home">
+    <slot />
+    <Footer />
+    <Contact />
+  </div>
+  <script>
+    import "../scripts/menus.ts";
+  </script>
+</body>
+</html>

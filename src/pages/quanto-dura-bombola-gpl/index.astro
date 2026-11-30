@@ -1,0 +1,165 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import Figure from "../../components/Figure.astro";
+import { CALC, estimate } from "../../scripts/gas-calc";
+
+const path = "/quanto-dura-bombola-gpl/";
+const updated = "2026-11-29";
+
+const toc = [
+  { id: "tabella", label: "Durata per formato" },
+  { id: "calcolatore", label: "Calcola la durata della tua bombola" },
+  { id: "da-cosa-dipende", label: "Da cosa dipende la durata" },
+  { id: "farla-durare", label: "Come farla durare di più" },
+  { id: "domande-frequenti", label: "Domande frequenti" },
+];
+
+// Table rows: days of cooking and hours of a 3 kW stove for each size
+const rows = [10, 15, 20, 25].map((kg) => ({
+  kg,
+  small: Math.round(kg / CALC.cooking[1].kgDay),
+  family: Math.round(kg / CALC.cooking[2].kgDay),
+  stove: Math.round(kg / (3 / CALC.kwhPerKg)),
+}));
+
+const start = estimate(CALC.defaults); // first result, shown before the script runs
+
+// q + a = plain text for Google; html = what the visitor sees (with links)
+const faqs = [
+  {
+    q: "Quanto dura una bombola GPL da 15 kg solo per cucinare?",
+    a: "Per una famiglia di 3 o 4 persone circa 60 giorni; per una o due persone anche 120 giorni. Sono stime: dipende da quanto e come cucini.",
+    html: "Per una famiglia di 3 o 4 persone circa 60 giorni; per una o due persone anche 120 giorni. Trovi tutti i formati nella <a href=\"#tabella\">tabella delle durate</a>.",
+  },
+  {
+    q: "Quale bombola conviene per la cucina di casa?",
+    a: "La 15 kg è la più scelta: dura abbastanza e si sposta ancora bene. La 10 kg va bene per una seconda casa o per chi cucina poco.",
+    html: "La 15 kg è la più scelta: dura abbastanza e si sposta ancora bene. La 10 kg va bene per una seconda casa o per chi cucina poco. Puoi <a href=\"/\">scegliere il formato e ordinarlo online</a>.",
+  },
+  {
+    q: "Quanto dura una bombola da 62 kg in un ristorante?",
+    a: "Di solito da una a quattro settimane, secondo quanti fuochi restano accesi e per quante ore al giorno.",
+    html: "Di solito da una a quattro settimane, secondo quanti fuochi restano accesi e per quante ore al giorno. Per bar, ristoranti e pizzerie <a href=\"/\">consegniamo la 25 e la 62 kg</a> in tutta Sassari.",
+  },
+  {
+    q: "Con la stufa accesa la bombola finisce prima?",
+    a: "Sì, molto prima. Una stufa da 3 kW accesa 5 ore al giorno consuma circa 1,2 kg di gas, quasi cinque volte la cucina di una famiglia.",
+    html: "Sì, molto prima. Una stufa da 3 kW accesa 5 ore al giorno consuma circa 1,2 kg di gas, quasi cinque volte la cucina di una famiglia. Prova il tuo caso con il <a href=\"#calcolatore\">calcolatore</a>.",
+  },
+];
+---
+<Guide
+  title="Quanto dura una bombola GPL da 10, 15, 20, 25 e 62 kg · Mashal Bombole Gas"
+  h1="Quanto dura una bombola GPL"
+  description="Tabella e calcolatore della durata della bombola GPL da 10, 15, 20, 25 e 62 kg per cucina e stufa, da cosa dipende e come farla durare di più."
+  path={path}
+  updated={updated}
+  toc={toc}
+  faqs={faqs.map(({ q, a }) => ({ q, a }))}
+>
+  <Fragment slot="intro">
+    <p class="mh-lead-q">Una bombola ti basta un mese o tre?</p>
+    <p>Dipende meno dalla fortuna e più da quanto cucini, da quante persone siete e da quanto accendi la stufa. Per farti un'idea in pochi secondi trovi una <a href="#tabella">tabella con tutti i formati</a> e un <a href="#calcolatore">calcolatore</a> che fa il conto sul tuo caso. Sotto, qualche abitudine che allunga la vita della bombola.</p>
+  </Fragment>
+
+  <h2 id="tabella">Durata per formato</h2>
+  <p>Stime per un uso normale e continuo. Le prime due colonne riguardano solo il piano cottura, la terza una stufa a gas da 3 kW, cioè di media potenza.</p>
+  <div class="mh-table-wrap">
+    <table class="mh-table">
+      <caption class="mh-sr">Durata indicativa della bombola GPL per formato</caption>
+      <thead>
+        <tr><th scope="col">Formato</th><th scope="col">Cucina, 1–2 persone</th><th scope="col">Cucina, 3–4 persone</th><th scope="col">Stufa da 3 kW</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><td>{r.kg} kg</td><td>circa {r.small} giorni</td><td>circa {r.family} giorni</td><td>circa {r.stove} ore</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mh-table-note">Calcolo su un consumo di circa 0,125 kg al giorno (1–2 persone) e 0,25 kg al giorno (3–4 persone) per la cucina; la stufa da 3 kW consuma circa 0,23 kg all'ora.</p>
+  <Figure src="/guide/durata-bombola-gpl-10-15-25-kg.webp"
+    alt="Quanto dura una bombola GPL in cucina per una famiglia di 3 o 4 persone: 10 kg circa 40 giorni, 15 kg circa 60 giorni, 25 kg circa 100 giorni" />
+  <p>La <strong>62 kg</strong> è pensata per bar, ristoranti e pizzerie: con più fuochi accesi tutto il giorno dura in genere da una a quattro settimane.</p>
+
+  <h2 id="calcolatore">Calcola la durata della tua bombola</h2>
+  <p>Scegli la bombola, quante persone cucinano e, se la usi, per quante ore accendi la stufa. Il risultato si aggiorna da solo.</p>
+  <form class="mh-calc" id="mh-calc" onsubmit="return false">
+    <label>Misura della bombola
+      <select name="kg">
+        {CALC.sizes.map((s) => <option value={s} selected={s === CALC.defaults.kg}>{s} kg</option>)}
+      </select>
+    </label>
+    <label>Cucina a gas
+      <select name="cooking">
+        {CALC.cooking.map((c, i) => <option value={i} selected={i === CALC.defaults.cooking}>{c.label}</option>)}
+      </select>
+    </label>
+    <label>Ore di stufa al giorno
+      <select name="hours">
+        {CALC.hours.map((h) => <option value={h} selected={h === CALC.defaults.hours}>{h === 0 ? "Nessuna stufa" : h === 1 ? "1 ora" : `${h} ore`}</option>)}
+      </select>
+    </label>
+    <label>Potenza della stufa
+      <select name="kw">
+        {CALC.stoves.map((s) => <option value={s.kw} selected={s.kw === CALC.defaults.kw}>{s.label}</option>)}
+      </select>
+    </label>
+    <output class="mh-calc-out" id="mh-calc-out" aria-live="polite">
+      <strong id="mh-calc-days">{start.title}</strong>
+      <span id="mh-calc-detail">{start.detail}</span>
+    </output>
+  </form>
+  <p class="mh-table-note">È una stima: fornelli, pentole e temperatura cambiano il consumo reale.</p>
+
+  <h2 id="da-cosa-dipende">Da cosa dipende la durata</h2>
+  <ul>
+    <li><strong>Quanto cucini</strong>: un sugo che sobbolle per ore consuma molto più di una pasta veloce.</li>
+    <li><strong>Quanti fuochi usi insieme</strong> e quanto sono grandi: il fuoco tripla corona è il più goloso.</li>
+    <li><strong>La stufa</strong>: anche poche ore al giorno pesano più di tutta la cucina.</li>
+    <li><strong>Pentole e coperchi</strong>: una pentola larga quanto il fuoco e con il coperchio spreca meno calore.</li>
+    <li><strong>Lo stato dei fornelli</strong>: bruciatori sporchi fanno una fiamma gialla che scalda poco.</li>
+  </ul>
+  <p>Vuoi il dato esatto del tuo consumo? Dividi i chili della bombola per i giorni che ti è durata l'ultima volta. Se non ricordi quando l'hai cambiata, puoi <a href="/come-capire-se-bombola-gas-sta-finendo/#pesare">pesare la bombola</a> oggi e di nuovo tra una settimana.</p>
+
+  <h2 id="farla-durare">Come farla durare di più</h2>
+  <ul>
+    <li>Usa il coperchio: l'acqua bolle prima e consumi meno gas.</li>
+    <li>Scegli il fuoco della misura giusta: la fiamma non deve uscire dai bordi della pentola.</li>
+    <li>Abbassa la fiamma appena l'acqua bolle, tanto la temperatura non sale oltre.</li>
+    <li>Pulisci i bruciatori: una fiamma blu e regolare scalda meglio di una gialla.</li>
+    <li>Chiudi la valvola quando non cucini, è anche una buona regola di sicurezza.</li>
+  </ul>
+  <p>Ti accorgi che finisce troppo in fretta o senti odore di gas? Non è normale: leggi <a href="/quando-bombola-gas-diventa-pericolosa/">quando una bombola diventa pericolosa</a> prima di continuare a usarla.</p>
+
+  <Fragment slot="faq">
+    <div class="mh-faq-list">
+      {faqs.map((f) => (
+        <details class="mh-faq">
+          <summary>{f.q}</summary>
+          <div class="mh-ans"><p set:html={f.html} /></div>
+        </details>
+      ))}
+    </div>
+  </Fragment>
+
+  <script>
+    import { estimate } from "../../scripts/gas-calc";
+    const form = document.getElementById("mh-calc") as HTMLFormElement;
+    const days = document.getElementById("mh-calc-days")!;
+    const detail = document.getElementById("mh-calc-detail")!;
+    const update = () => {
+      const fd = new FormData(form);
+      const r = estimate({
+        kg: Number(fd.get("kg")),
+        cooking: Number(fd.get("cooking")),
+        hours: Number(fd.get("hours")),
+        kw: Number(fd.get("kw")),
+      });
+      days.textContent = r.title;
+      detail.textContent = r.detail;
+    };
+    form.addEventListener("change", update);
+    update();
+  </script>
+</Guide>
